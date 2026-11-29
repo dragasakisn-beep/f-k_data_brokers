@@ -1,0 +1,2 @@
+# Privacy Meridian
+CIS2253 educational simulation. Original source: https://github.com/gary23w/f-ck_data_brokers. Directory snapshot derived from the fork's brokers.json; source labels retained. Registry data is separate from the software license. No real messages are sent. Request wording and simulated responses are educational adaptations, not legal advice or actual broker behavior. Publish main /docs using GitHub Pages. Student progress is local to the browser.
