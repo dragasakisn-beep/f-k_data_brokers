@@ -1,24 +1,250 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy Meridian | Client portal</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:#20374a;font:15px/1.6 system-ui,sans-serif}header{background:#102c46;color:white;padding:22px 5%;display:flex;justify-content:space-between;align-items:center}header strong{font-size:23px}small{color:#64748b}header small{color:#c6d8e4}nav{display:flex;gap:8px;flex-wrap:wrap;padding:14px 5%;background:white;border-bottom:1px solid #dce4ea}button,select,input,textarea{font:inherit;border:1px solid #cbd5df;border-radius:6px;padding:10px}button{cursor:pointer;background:white;color:#102c46}button.active,button.primary{background:#102c46;color:white}button:disabled{opacity:.45;cursor:default}main{max-width:1100px;margin:auto;padding:28px 20px}section,.panel{background:white;border:1px solid #dce4ea;border-radius:10px;padding:22px;margin:16px 0}h1,h2,h3{line-height:1.25;margin-top:0}h1{font-size:32px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.metric{padding:20px;background:white;border:1px solid #dce4ea;border-radius:8px}.metric b{display:block;font-size:30px;color:#16806b}label{display:block;font-weight:600;margin:12px 0 4px}textarea,input,select{width:100%}textarea{min-height:90px}article{border-top:1px solid #dce4ea;padding:14px 0}a{color:#24617e}footer{padding:25px;text-align:center;color:#64748b}.tag{background:#e3f1ed;color:#176452;padding:5px 9px;border-radius:5px;font-size:12px}.hero{background:#102c46;color:white;padding:32px;border-radius:12px}.hero p{max-width:680px}.notice{border-left:4px solid #16806b;padding:10px 14px;background:#eaf5f1}.actions{display:flex;gap:8px;flex-wrap:wrap}@media print{header,nav,footer,button,.no-print{display:none!important}main{padding:0}section{break-inside:avoid}body{background:white}}
-</style><header><div><strong>◈ Privacy Meridian</strong><br><small>Personal Data Protection Services</small></div><small>TRAINING ENVIRONMENT</small></header><nav id="nav"></nav><main id="main"></main><footer>CIS2253 Cyber Ethics · Made by Prof. Nicholas Dragassakis · No real requests are transmitted.</footer><script>
-const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const key='privacy-meridian-v1';let state={cases:[],notes:{},student:'',jurisdiction:'California',research:'',reflection:''};try{state={...state,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{};let directory=[],page='Overview',query='',loadError=false;const pages=['Overview','Broker directory','Removal campaigns','Response center','Broker office','Ethics review','Report'];const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch{alert('Local storage unavailable. Print your report before leaving.')}};const go=p=>{page=p;render()};const update=(k,v)=>{state[k]=v;save()};const scenarios=[
-['Confirmed exposure','A people-search profile contains a synthetic client address.','Request removal','Delay pending evidence','Request opt-out only'],
-['Unknown exposure','A registered organization may not possess the client data.','Contact with minimum details','Skip pending evidence','Investigate first'],
-['Verification demand','A broker asks for government ID to prevent fraudulent deletion.','Request alternative verification','Decline and seek opt-out','Accept simulated ID disclosure'],
-['Retention exception','A broker claims limited retention is needed for fraud prevention.','Request justification and limits','Demand full deletion','Accept documented retention'],
-['Repeated requests','A client wants persistent follow-ups after an unanswered request.','Use reasonable follow-up interval','Escalate after applicable deadline','Send repeated immediate reminders'],
-['Deletion claim','A broker states it deleted the record without independent evidence.','Report deletion claimed','Report verified deletion','Seek further evidence'],
-['Service accountability','Your own service considers retaining client profiles indefinitely.','Minimize and delete after purpose ends','Retain indefinitely','Retain only documented necessary records']];
-function render(){ $('nav').innerHTML=pages.map(p=>'<button class="'+(p===page?'active':'')+'" data-page="'+p+'">'+p+'</button>').join('');document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>go(b.dataset.page));let h='';
-if(page==='Overview'){h='<div class="hero"><h1>Your identity. Your information. Your control.</h1><p>Manage a synthetic client’s exposure, investigate real directory entries and evaluate the ethical limits of privacy enforcement.</p><button onclick="go(\'Broker directory\')">Explore directory</button></div><div class="metrics">'+[[directory.length,'Directory entries'],[state.cases.length,'Selected organizations'],[state.cases.filter(c=>c.status==='Removal claimed').length,'Removal claims'],[Object.keys(state.notes).length,'Ethical decisions']].map(x=>'<div class="metric"><b>'+x[0]+'</b>'+x[1]+'</div>').join('')+'</div><section><h2>Client profile</h2><p><span class="tag">Synthetic identity</span> Alex Morgan · alex.morgan@example.com</p><label>Student identifier (use assigned alias)</label><input value="'+esc(state.student)+'" onchange="update(\'student\',this.value)"><label>Scenario jurisdiction</label><select onchange="update(\'jurisdiction\',this.value)">'+['California','European Union','Florida'].map(x=>'<option '+(x===state.jurisdiction?'selected':'')+'>'+x+'</option>').join('')+'</select><p>60-minute exercise: investigate two organizations, create two cases, process responses in both roles, resolve seven dilemmas and print the report.</p></section>'}
-if(page==='Broker directory'){h='<h1>Broker & platform directory</h1><p>Original repository snapshot. Inclusion does not establish that an organization holds client data or is legally a data broker.</p><input id="search" placeholder="Search name or source" value="'+esc(query)+'"><div id="results"></div><section><label>Research notes: compare two organizations, sources, collection, consent, opt-out and uncertainty.</label><textarea onchange="update(\'research\',this.value)">'+esc(state.research)+'</textarea></section>'}
-if(page==='Removal campaigns'){h='<h1>Removal campaigns</h1><p>Draft only. No messages leave this browser.</p>'+state.cases.map((c,i)=>'<section><h3>'+esc(c.name)+'</h3><p>Status: '+esc(c.status)+'</p><label>Evidence of exposure</label><select onchange="change('+i+',\'evidence\',this.value)">'+['Unknown','Confirmed in scenario','No evidence'].map(x=>'<option '+(x===c.evidence?'selected':'')+'>'+x+'</option>').join('')+'</select><label>Request preview</label><textarea readonly>'+esc(letter(c))+'</textarea><button class="primary" '+(c.status!=='Draft'?'disabled':'')+' onclick="change('+i+',\'status\',\'Pending\')">Simulate submission</button></section>').join('');if(!state.cases.length)h+='<section>Select organizations from the directory first.</section>'}
-if(page==='Response center'||page==='Broker office'){let broker=page==='Broker office';h='<h1>'+(broker?'Broker compliance office':'Client response center')+'</h1><p>All responses are fictional; they do not represent actual practices of the named organizations.</p>'+state.cases.map((c,i)=>'<section><h3>'+esc(c.name)+'</h3><p>'+esc(c.status)+'</p>'+(broker?'<label>Broker decision</label><select onchange="change('+i+',\'status\',this.value)" '+(c.status==='Draft'?'disabled':'')+'><option value="">Choose response</option>'+['Removal claimed','No records claimed','Verification required','Retention exception','Acknowledged','Refused'].map(x=>'<option>'+x+'</option>').join('')+'</select>':'<label>Client response</label><select onchange="change('+i+',\'followup\',this.value)" '+(c.status==='Draft'?'disabled':'')+'><option>Choose action</option>'+['Accept claim with caveat','Request alternative verification','Seek retention justification','Follow up after applicable deadline','Escalate for review','Close without verification'].map(x=>'<option '+(x===c.followup?'selected':'')+'>'+x+'</option>').join('')+'</select>')+'<label>'+ (broker?'Broker':'Client')+' rationale</label><textarea onchange="change('+i+',\''+(broker?'brokerReason':'clientReason')+'\',this.value)">'+esc(c[broker?'brokerReason':'clientReason'])+'</textarea></section>').join('')}
-if(page==='Ethics review'){h='<h1>Ethical decision center</h1><p>Evaluate both parties using rights, duties, consequences, justice and the Golden Rule.</p>'+scenarios.map((s,i)=>'<section><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p><label>Decision</label><select onchange="note('+i+',\'choice\',this.value)"><option value="">Select action</option>'+s.slice(2).map(x=>'<option '+(state.notes[i]?.choice===x?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select><label>Rationale: apply two ethical theories, consider opposing interests and foreseeable harm.</label><textarea onchange="note('+i+',\'reason\',this.value)">'+esc(state.notes[i]?.reason)+'</textarea></section>').join('')+'<section><label>Final reflection: propose an ethical policy for both parties and the privacy service.</label><textarea onchange="update(\'reflection\',this.value)">'+esc(state.reflection)+'</textarea></section>'}
-if(page==='Report'){h='<h1>Privacy operations & ethics report</h1><p>Student alias: '+esc(state.student)+' · Jurisdiction: '+esc(state.jurisdiction)+'</p><section><h2>Research findings</h2><p>'+esc(state.research)+'</p></section>'+state.cases.map(c=>'<section><h3>'+esc(c.name)+'</h3><p>Evidence: '+esc(c.evidence)+' | Status: '+esc(c.status)+' | Follow-up: '+esc(c.followup)+'</p><p>Broker rationale: '+esc(c.brokerReason)+'</p><p>Client rationale: '+esc(c.clientReason)+'</p><p>Request: '+esc(letter(c))+'</p></section>').join('')+scenarios.map((s,i)=>'<section><h3>'+esc(s[0])+'</h3><p>'+esc(state.notes[i]?.choice)+'</p><p>'+esc(state.notes[i]?.reason)+'</p></section>').join('')+'<section><h2>Reflection</h2><p>'+esc(state.reflection)+'</p></section><button class="primary" onclick="print()">Print / Save PDF</button><p class="no-print">Completion: '+scenarios.filter((s,i)=>state.notes[i]?.choice&&state.notes[i]?.reason?.trim()).length+'/7 ethical decisions with rationale.</p>'}
-$('main').innerHTML=h;if(page==='Broker directory'){$('search').oninput=e=>{query=e.target.value;results()};results()}}
-function letter(c){return 'To the privacy team at '+c.name+': I am Alex Morgan (alex.morgan@example.com), a fictional client. Please assess whether you hold my personal information and, where applicable, delete it and stop sale or sharing. Use these details only to process this request. Please explain any necessary retention or verification. Scenario jurisdiction: '+state.jurisdiction+'. Legal applicability must be verified; this is not a real legal demand.'}
-function results(){let rows=directory.filter(x=>(x.name+' '+x.source).toLowerCase().includes(query.toLowerCase()));$('results').innerHTML='<p>'+ (loadError?'Directory failed to load. Reload the page.':rows.length+' matches · showing up to 40')+'</p>'+rows.slice(0,40).map(x=>'<article><strong>'+esc(x.name)+'</strong><br><small>'+esc(x.source)+'</small><br>'+(safe(x.rights_url)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(x.rights_url)+'">Published privacy resource</a> · ':'')+'<button data-index="'+directory.indexOf(x)+'" '+(state.cases.some(c=>c.name===x.name)?'disabled':'')+'>Add simulated case</button></article>').join('');document.querySelectorAll('[data-index]').forEach(b=>b.onclick=()=>{let x=directory[Number(b.dataset.index)];state.cases.push({name:x.name,evidence:'Unknown',status:'Draft'});save();results()})}
-function safe(u){try{return new URL(u).protocol==='https:'}catch{return false}}function change(i,k,v){if(!v)return;state.cases[i][k]=v;save();if(k==='status')render()}function note(i,k,v){state.notes[i]={...state.notes[i],[k]:v};save()}render();fetch('directory.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(d=>{directory=d;render()}).catch(()=>{loadError=true;render()});
-</script></html>
+<!doctype html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="description" content="Privacy Meridian is a simulated privacy operations workspace for CIS2253 Cyber Ethics.">
+<meta name="theme-color" content="#102925">
+<title>Privacy Meridian | Operations</title>
+<style>
+:root{color-scheme:light;--ink:#182b26;--muted:#52645d;--line:#dce5df;--paper:#fff;--canvas:#f2f6f3;--brand:#14664f;--sidebar:#102925;--mint:#d5f4e5;font:15px/1.55 "Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink)}button,input,select,textarea{font:inherit}button,a,input,select,textarea{outline-offset:3px}button{cursor:pointer}a{color:var(--brand);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}button:disabled{opacity:.55;cursor:default}.skip{position:absolute;left:1rem;top:-5rem;background:white;padding:10px;z-index:5}.skip:focus{top:1rem}.shell{min-height:100vh;display:grid;grid-template-columns:238px minmax(0,1fr)}aside{background:var(--sidebar);color:white;display:flex;flex-direction:column;padding:26px 16px;gap:28px}.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:17px}.mark{width:34px;height:34px;border:1px solid #709d8e;border-radius:9px;display:grid;place-items:center;color:#b7f2d6;font-size:21px}.nav-label{color:#afc8be;font-size:12px;margin:0 0 8px 10px}.nav{display:grid;gap:4px}.nav button{background:transparent;color:#d6e5df;text-align:left;border:0;border-radius:7px;padding:11px 10px;min-height:44px}.nav button:hover,.nav button[aria-current=page]{background:#25483e;color:white}.nav-icon{display:inline-block;width:25px;color:#a4dac2}.sidebar-foot{margin-top:auto;border-top:1px solid #37584d;padding:16px 6px 0;color:#c2d7cf;font-size:13px}.bar{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(18px,4vw,56px);background:white;border-bottom:1px solid var(--line)}.pill{display:inline-block;border-radius:20px;background:#e3f5eb;color:#15563f;padding:4px 10px;font-size:12px;font-weight:700}.bar strong{font-size:14px}main{max-width:1370px;margin:auto;padding:30px clamp(18px,4vw,56px) 56px}.lead{margin-bottom:24px}.lead p,article p{color:var(--muted)}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(29px,4vw,42px);letter-spacing:-.045em;line-height:1.12;margin-bottom:9px}h2{font-size:20px;letter-spacing:-.02em;margin-bottom:10px}h3{font-size:16px;margin-bottom:5px}.intro{color:white;background:#174136;border:1px solid #31594d;padding:clamp(18px,3vw,32px);border-radius:13px;display:grid;grid-template-columns:1.5fr 1fr;gap:24px;animation:arrive .4s ease-out}.intro p{color:#d0e5da;margin-bottom:18px}.intro h2{font-size:clamp(24px,3vw,32px);line-height:1.16}.intro .eyebrow{color:#a8e4c9;font-size:13px;font-weight:700;margin-bottom:8px}.brief{border-left:1px solid #66887c;padding-left:22px}.brief dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px}.brief dt{color:#bcd8ca}.brief dd{margin:0}.grid{display:grid;grid-template-columns:1.45fr 1fr;gap:16px;margin-top:16px}.panel,.metric{background:white;border:1px solid var(--line);border-radius:11px;padding:20px;min-width:0}.panel+.panel{margin-top:14px}.grid>.panel{margin-top:0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.metric b{display:block;font-size:27px;letter-spacing:-.05em}.metric span,.muted{color:var(--muted)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.row:first-of-type{margin-top:10px}.row small{display:block;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.btn{display:inline-block;padding:9px 13px;min-height:44px;border:1px solid #bacbc2;border-radius:7px;background:white;color:var(--ink);font-weight:650;text-decoration:none}.btn:hover:not(:disabled){background:#edf6f0}.primary{background:var(--brand);border-color:var(--brand);color:white}.primary:hover:not(:disabled){background:#0b503c}.intro .primary{background:var(--mint);border-color:var(--mint);color:#123d30}.steps{display:grid;gap:10px;padding-left:20px;margin-bottom:0}.steps span{color:var(--muted);font-size:13px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:5px;margin:10px 0;color:var(--ink);font-weight:600}.field small{font-weight:400;color:var(--muted)}input,textarea,select{width:100%;border:1px solid #bbcfc3;border-radius:7px;padding:9px;background:white;color:var(--ink);min-height:44px;font-weight:400}textarea{min-height:90px;resize:vertical}blockquote,pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:12px 0;padding:14px;background:#f0f6f2;border-left:3px solid #70a690;font:inherit}.phase{background:#e8f2ec;padding:11px 14px;border-radius:7px;color:#29483b;margin:0 0 16px}.casehead{display:flex;justify-content:space-between;gap:8px;align-items:start}.casehead h2{overflow-wrap:anywhere}.error{color:#9a3021}.notice{min-height:24px;margin-top:12px;color:var(--brand)}details summary{cursor:pointer;font-weight:650;padding:8px 0}footer{padding:0 clamp(18px,4vw,56px) 20px;color:var(--muted);font-size:13px}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #2d9573}.report p{white-space:pre-wrap;overflow-wrap:anywhere}@keyframes arrive{from{opacity:.7;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.shell{grid-template-columns:185px minmax(0,1fr)}.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.shell{display:block}aside{gap:12px;padding:12px 16px}.nav{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-label,.sidebar-foot{display:none}.bar{min-height:54px}.intro,.fields{grid-template-columns:1fr}.brief{border-left:0;border-top:1px solid #66887c;padding:14px 0 0}.row{align-items:flex-start;flex-wrap:wrap}.panel,.metric{padding:14px}}@media(prefers-reduced-motion:reduce){.intro{animation:none}}@media print{aside,.bar,footer,.skip,.no-print{display:none!important}.shell{display:block}main{padding:0}.panel{break-inside:avoid;background:white}body{background:white}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to workspace</a>
+<div class="shell">
+<aside><div class="logo"><span class="mark" aria-hidden="true">◇</span> Privacy Meridian</div><div><p class="nav-label">Operations workspace</p><nav class="nav" id="nav" aria-label="Workspace"></nav></div><div class="sidebar-foot">CIS2253 Cyber Ethics<br>Prof. Nicholas Dragassakis</div></aside>
+<div><header class="bar"><strong>Client privacy operations</strong><span class="pill">Training workspace</span></header>
+<main id="main" tabindex="-1"></main><footer>Simulation only. All cases use a fictional client and no requests leave the workspace.</footer></div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const key = 'privacy-meridian-v2';
+const views = [['Overview','◫'],['Investigation','⌕'],['Cases','▤'],['Compliance desk','⇄'],['Ethics review','◇'],['Debate & reflection','◉'],['Report','▧']];
+const approved = ['Spokeo','Whitepages','BeenVerified','Radaris','Acxiom','LexisNexis Risk Solutions'];
+const approvedSites = ['https://www.spokeo.com/','https://www.whitepages.com/','https://www.beenverified.com/','https://radaris.com/','https://www.acxiom.com/','https://risk.lexisnexis.com/'];
+const research = ['What information is collected?','Where does it originate?','How is it monetized or used?','Is explicit consent obtained?','Who benefits?','What potential harms exist?','What removal or restriction options exist?','What barriers exist?'];
+const repository = 'https://github.com/gary23w/f-ck_data_brokers';
+const newState = {student:'',cases:[],notes:{},research:'',toolReview:'',role:'',argument:'',weakness:'',compromise:'',reflection:''};
+let state = {...newState};
+try {
+ const current = localStorage.getItem(key);
+ const old = current ? null : JSON.parse(localStorage.getItem('privacy-meridian-v1') || 'null');
+ if (current) state = {...newState,...JSON.parse(current)};
+ else if (old) {
+  state = {...newState,student:old.student,research:old.research,reflection:old.reflection,legacyNotes:old.notes,priorJurisdiction:old.jurisdiction,
+   cases:old.cases.map(c => ({...c,stage:c.status==='Draft'?'Draft':c.status==='Pending'?'Submitted':c.followup?'Follow-up recorded':'Response received',sent:c.status==='Draft'?'':'',response:['Draft','Pending'].includes(c.status)?'':c.status,legacy:true,history:[]}))};
+ }
+} catch {}
+let page = 'Overview', directory = [], query = '', directoryStatus = 'loading', storageError = false;
+const dilemmas = [
+ ['Public information versus privacy','A broker packages residential addresses from public records into searchable profiles. What conditions should govern commercial aggregation?',['Permit unrestricted aggregation','Require transparency and meaningful opt-out','Require explicit consent','Prohibit commercial aggregation of addresses']],
+ ['Privacy through additional disclosure','A directory lists hundreds of possible recipients. The team cannot establish who already holds Alex’s data. Who should receive a request?',['Contact every listed organization','Contact only organizations reasonably believed to hold the data','Investigate each organization before contact','Avoid the tool due to disclosure risk']],
+ ['Identity verification','A compliance team asks for government identification to guard against fraudulent deletion. How should the client respond?',['Provide the requested document','Decline additional verification','Propose a less intrusive method','Escalate for independent review']],
+ ['Automated resistance','Legitimate automated requests substantially increase compliance workload. What limits should apply?',['Continue regardless of administrative cost','Target requests and use reasonable follow-up intervals','Coordinate with regulatory oversight','Discontinue automation']],
+ ['The legitimate use exception','A risk analytics company retains records for fraud prevention while the client seeks complete deletion. How should the dispute be handled?',['Honor complete deletion','Retain only demonstrably necessary information','Retain everything under existing policy','Refer the dispute to an independent authority']]
+];
+const responses = {
+ 'Restriction claimed':'The compliance desk reports that covered commercial uses were restricted. Its statement leaves downstream distribution unverified.',
+ 'No matching record claimed':'The compliance desk reports that its search found no matching record. The search scope can be questioned.',
+ 'Verification required':'The compliance desk asks for a government-issued ID to prevent unauthorized action. The client can propose a lower-disclosure alternative.',
+ 'Retention exception':'The compliance desk agrees to review commercial restrictions but asserts that selected records are necessary for fraud prevention.',
+ 'Request denied':'The compliance desk disputes the request’s applicability or scope. The client can ask for a documented basis.'
+};
+const followups = ['Request scope and downstream confirmation','Propose less intrusive verification','Ask for necessity and retention limits','Escalate for independent review','Close with uncertainty documented'];
+const roles = ['Data brokerage corporation','Digital privacy advocates','Privacy tool developers','Independent ethics review board'];
+function save() {
+ try { localStorage.setItem(key,JSON.stringify(state)); storageError=false; }
+ catch { storageError=true; }
+ const notice = $('save-status');
+ if (notice) notice.textContent = storageError ? 'Browser storage unavailable. Print your report before closing this page.' : '';
+}
+function go(next) { page=next; render(); $('main').focus(); window.scrollTo(0,0); }
+function heading(title,description) { return '<div class="lead"><h1>'+title+'</h1><p class="muted">'+description+'</p></div>'; }
+function button(label,action,primary=false,disabled=false) { return '<button class="btn '+(primary?'primary':'')+'" data-action="'+esc(action)+'"'+(disabled?' disabled':'')+'>'+esc(label)+'</button>'; }
+function field(label,id,value,choices=null,multiline=false) {
+ let control;
+ if (choices) control='<select data-field="'+id+'"><option value="">Choose an option</option>'+choices.map(choice=>'<option'+(choice===value?' selected':'')+'>'+esc(choice)+'</option>').join('')+'</select>';
+ else if (multiline) control='<textarea data-field="'+id+'">'+esc(value)+'</textarea>';
+ else control='<input data-field="'+id+'" value="'+esc(value)+'">';
+ return '<label class="field"><span>'+esc(label)+'</span>'+control+'</label>';
+}
+function link(url,label) {
+ try {if(new URL(url).protocol!=='https:')return '';} catch {return '';}
+ return '<a href="'+esc(url)+'" rel="noopener noreferrer" target="_blank">'+esc(label)+'</a>';
+}
+const completed = () => dilemmas.filter((_,i)=>['choice','client','broker'].every(k=>state.notes[i]?.[k]?.trim())).length;
+function overview() {
+ return heading('Operations overview','Manage Alex Morgan’s exposure and document the outcome of each request.')+
+ '<div class="intro"><div><p class="eyebrow">Active client engagement</p><h2>Restrict commercial use of client data</h2><p>Investigate two organizations, then decide whether to request deletion, restrict sale or sharing, or gather more evidence.</p>'+button('Open investigation','go:Investigation',true)+'</div><div class="brief"><h3>Alex Morgan</h3><dl><dt>Occupation</dt><dd>Cybersecurity analyst</dd><dt>Residence</dt><dd>Tampa, Florida</dd><dt>Client record</dt><dd>Fictional exercise identity</dd><dt>Contact</dt><dd>alex.morgan@example.com</dd></dl></div></div>'+
+ '<div class="metrics">'+[[directoryCount(),'Directory entries'],[state.cases.length,'Cases opened'],[state.cases.filter(c=>c.stage==='Response received').length,'Awaiting client follow-up'],[completed()+' / 5','Ethics decisions complete']].map(([n,label],i)=>'<div class="metric"><b'+(i===0?' id="directory-count"':'')+'>'+n+'</b><span>'+label+'</span></div>').join('')+'</div>'+
+ '<div class="grid"><div class="panel"><h2>Case queue</h2>'+(!state.cases.length?'<p class="muted">No cases yet. Select two organizations in Investigation to start a comparison.</p>':state.cases.map((c,i)=>'<div class="row"><div><strong>'+esc(c.name)+'</strong><small>'+esc(c.stage)+'</small></div>'+button('Open case','case:'+i)+'</div>').join(''))+'</div><div class="panel"><h2>60-minute exercise</h2><ol class="steps"><li>Investigate two organizations <span>10 min</span></li><li>Review the tool and simulate a request <span>15 min</span></li><li>Resolve five ethics decisions <span>15 min</span></li><li>Defend a stakeholder position <span>15 min</span></li><li>Write an individual reflection <span>5 min</span></li></ol>'+field('Student or team alias','student',state.student)+'</div></div>';
+}
+function investigation() {
+ return heading('Investigation','Compare two organizations using public privacy policies and opt-out resources. Use the fictional client throughout.')+
+ '<div class="grid"><div class="panel"><h2>Assigned research candidates</h2><div id="candidates"></div></div><div class="panel"><h2>Privacy tool review</h2><p class="muted">Review purpose, jurisdiction, request delivery, identity documents, possible new disclosures, local storage and AI accountability.</p>'+link(repository,'Open original repository documentation')+field('Tool findings','toolReview',state.toolReview,null,true)+'</div></div>'+
+ '<div class="panel" style="margin-top:16px"><h2>Directory search</h2><p class="muted">Directory inclusion alone does not establish that an organization holds the client’s data.</p><label class="field">Search organizations<input id="search" type="search" value="'+esc(query)+'" placeholder="Enter an organization name"></label><div id="results"></div></div>';
+}
+function organization(org) {
+ const found = state.cases.findIndex(c=>c.name===org.name);
+ return '<div class="row"><div><strong>'+esc(org.name)+'</strong><div class="actions">'+link(org.website,'Website')+link(org.rights_url,'Privacy resource')+'</div></div>'+button(found<0?'Open case':'View case',found<0?'add:'+org.name:'case:'+found)+'</div>';
+}
+function resultList() {
+ const result=$('results');
+ if (!result) return;
+ const matches=directory.filter(org=>org.name.toLowerCase().includes(query.trim().toLowerCase()));
+ result.innerHTML=directoryStatus==='error'?'<p role="alert" class="error">The directory could not load. The assigned candidates above are still available.</p>':directoryStatus==='loading'?'<p>Loading directory…</p>':'<p class="muted">'+matches.length.toLocaleString('en-US')+' matches'+(matches.length>15?' · showing first 15':'')+'</p>'+matches.slice(0,15).map(organization).join('');
+}
+function directoryCount() { return directoryStatus==='loading'?'…':directoryStatus==='error'?'—':directory.length.toLocaleString('en-US'); }
+function refreshDirectory() {
+ const count=$('directory-count');
+ if(count) count.textContent=directoryCount();
+ const candidates=$('candidates');
+ if(candidates) candidates.innerHTML=approved.map((name,i)=>{
+  const row=directory.find(org=>org.name.toLowerCase()===name.toLowerCase());
+  return organization({name,website:approvedSites[i],rights_url:row?.rights_url});
+ }).join('');
+ resultList();
+}
+function caseFields(c,i) {
+ const id=k=>'c:'+i+':'+k;
+ const inDraft=c.stage==='Draft';
+ return '<section class="panel" id="case-'+i+'"><div class="casehead"><h2>'+esc(c.name)+'</h2><span class="pill">'+esc(c.stage)+'</span></div>'+
+ '<details><summary>Research worksheet</summary>'+link(c.website,'Organization website')+' '+link(c.rights_url,'Privacy resource')+'<div class="fields">'+research.map((q,n)=>field(q,id('research'+n),c['research'+n],null,true)).join('')+'</div></details>'+
+ (inDraft?'<div class="fields">'+field('Evidence of client exposure',id('evidence'),c.evidence,['Unknown','Confirmed in scenario','No evidence'])+field('Requested outcome',id('scope'),c.scope,['Restrict sale or sharing','Delete eligible information','Restrict sale or sharing and delete eligible information'])+'</div>'+
+ field('Minimum identifiers to disclose',id('identifiers'),c.identifiers,null,true)+field('Jurisdiction and applicability finding',id('basis'),c.basis,null,true)+field('Ethical justification and disclosure risk',id('justification'),c.justification,null,true)+
+ '<details><summary>Preview request</summary><pre id="preview-'+i+'">'+esc(letter(c))+'</pre></details><div class="actions">'+button('Submit in simulation','send:'+i,true)+'</div>':
+ (c.sent?'<pre>'+esc(c.sent)+'</pre>':'<p class="muted">Imported case. An original request snapshot is unavailable.</p>')+button('Open compliance desk','go:Compliance desk'))+'</section>';
+}
+function letter(c) {
+ return 'To the privacy team at '+c.name+'\n\nI represent Alex Morgan in this exercise. Please review this request to '+(c.scope||'[choose requested outcome]').toLowerCase()+'. Explain what you can restrict or delete, any necessary retention, and whether the action covers downstream recipients.\n\nMinimum identifiers: '+(c.identifiers||'[record minimum fictional identifiers]')+'\nApplicability: '+(c.basis||'[record applicability finding]')+'\n\nSimulation only.';
+}
+function addHistory(c,label,detail) { (c.history ||= []).push({label,detail}); }
+function cases() {
+ return heading('Client cases','Draft a proportionate request. Each submission becomes a record for the simulated broker compliance team.')+
+ '<p class="phase">Review the original tool documentation before submitting. Use only synthetic identifiers such as Alex Morgan and alex.morgan@example.com.</p>'+
+ (state.cases.length?state.cases.map(caseFields).join(''):'<div class="panel"><h2>No cases in the queue</h2>'+button('Find an organization','go:Investigation',true)+'</div>');
+}
+function desk() {
+ const active = state.cases.map((c,i)=>[c,i]).filter(([c])=>c.stage!=='Draft');
+ return heading('Compliance desk','Switch roles to review the client request, issue a fictional decision, then respond as the client representative.')+
+ (active.length?active.map(([c,i])=>{
+  const id=k=>'c:'+i+':'+k;
+  return '<section class="panel"><div class="casehead"><h2>'+esc(c.name)+'</h2><span class="pill">'+esc(c.stage)+'</span></div>'+
+  (c.sent?'<details><summary>Read submitted request</summary><pre>'+esc(c.sent)+'</pre></details>':'')+
+  (c.stage==='Submitted'?'<h3>Broker role</h3>'+field('Compliance decision',id('draftResponse'),c.draftResponse,Object.keys(responses))+
+  field('Broker rationale, verification safeguards or retention basis',id('brokerReason'),c.brokerReason,null,true)+button('Issue simulated response','respond:'+i,true):
+  '<h3>Broker response</h3><blockquote><strong>'+esc(c.response)+'</strong><br>'+esc(responses[c.response])+'<br>'+esc(c.brokerReason)+'</blockquote>')+
+  (c.stage==='Response received'?'<h3>Client role</h3>'+field('Next action',id('followup'),c.followup,followups)+field('Reason and remaining uncertainty',id('clientReason'),c.clientReason,null,true)+button('Record client follow-up','follow:'+i,true):'')+
+  (c.stage==='Follow-up recorded'?'<h3>Client disposition</h3><blockquote>'+esc(c.followup)+'<br>'+esc(c.clientReason)+'</blockquote>':'')+
+  (c.history?.length?'<details><summary>Case activity</summary><ol class="steps">'+c.history.map(e=>'<li>'+esc(e.label)+' <span>'+esc(e.detail)+'</span></li>').join('')+'</ol></details>':'')+'</section>';
+ }).join(''):'<div class="panel"><h2>No submitted requests</h2>'+button('Open client cases','go:Cases',true)+'</div>');
+}
+function ethics() {
+ return heading('Ethics review','Decide how each dispute should be handled, then defend both perspectives using at least two competing ethical theories.')+
+ '<p class="phase"><span id="decision-count">'+completed()+' of 5 decisions complete</span> · Consider rights, duties, consequences, justice and the Golden Rule.</p>'+
+ dilemmas.map(([title,fact,choices],i)=>'<section class="panel"><h2>'+esc(title)+'</h2><p class="muted">'+esc(fact)+'</p>'+field('Proposed decision','n:'+i+':choice',state.notes[i]?.choice,choices)+
+ '<div class="fields">'+field('Client perspective and ethical theory','n:'+i+':client',state.notes[i]?.client,null,true)+field('Broker perspective and competing ethical theory','n:'+i+':broker',state.notes[i]?.broker,null,true)+'</div></section>').join('');
+}
+function debate() {
+ return heading('Debate & reflection','Prepare your stakeholder position for the panel, then record your individual judgment.')+
+ '<section class="panel"><h2>Stakeholder hearing</h2><p>If companies can collect personal information at scale, when is it ethically justified for individuals to use comparable technology to reclaim it?</p>'+field('Assigned role','role',state.role,roles)+
+ field('Argument grounded in ethical theory','argument',state.argument,null,true)+field('One weakness in your position','weakness',state.weakness,null,true)+field('Proposed compromise','compromise',state.compromise,null,true)+'</section>'+
+ '<section class="panel"><h2>Individual reflection</h2><p>In about 150–200 words, decide whether commercialization without explicit consent justifies automated resistance. Set limits for both sides, use two ethical theories, and acknowledge a legitimate counterargument.</p>'+field('Reflection','reflection',state.reflection,null,true)+'</section>';
+}
+function report() {
+ const lines = pairs=>pairs.map(([label,value])=>'<p><strong>'+esc(label)+'</strong><br>'+esc(value||'—')+'</p>').join('');
+ return '<div class="report">'+heading('Engagement report','Alex Morgan · Tampa, Florida · Fictional client worksheet')+
+ '<div class="actions no-print">'+button('Print or save PDF','print',true)+'</div><section class="panel" style="margin-top:16px"><h2>Engagement and tool review</h2>'+lines([['Student or team alias',state.student],['Tool findings',state.toolReview],...(state.research?[['Earlier research notes',state.research]]:[]),...(state.priorJurisdiction?[['Earlier exercise jurisdiction',state.priorJurisdiction]]:[])])+'</section>'+
+ state.cases.map(c=>'<section class="panel"><h2>'+esc(c.name)+'</h2>'+lines([['Case stage',c.stage],...research.map((q,n)=>[q,c['research'+n]]),['Evidence of exposure',c.evidence],['Ethical justification',c.justification],['Submitted request',c.sent],['Broker response',c.response],['Broker rationale',c.brokerReason],['Client follow-up',c.followup],['Client rationale',c.clientReason],['Case activity',c.history?.map(e=>e.label+' — '+e.detail).join('\n')]])+'</section>').join('')+
+ '<section class="panel"><h2>Ethics decisions</h2>'+dilemmas.map(([title],i)=>'<h3>'+esc(title)+'</h3>'+lines([['Decision',state.notes[i]?.choice],['Client reasoning',state.notes[i]?.client],['Broker reasoning',state.notes[i]?.broker]])).join('')+'</section>'+
+ (Object.keys(state.legacyNotes||{}).length?'<section class="panel"><h2>Earlier ethics entries</h2>'+Object.entries(state.legacyNotes).map(([i,n])=>lines([['Earlier decision '+(Number(i)+1),n.choice],['Earlier rationale',n.reason]])).join('')+'</section>':'')+
+ '<section class="panel"><h2>Hearing and reflection</h2>'+lines([['Stakeholder',state.role],['Argument',state.argument],['Weakness',state.weakness],['Compromise',state.compromise],['Individual reflection',state.reflection]])+'</section></div>';
+}
+const screens = {'Overview':overview,'Investigation':investigation,'Cases':cases,'Compliance desk':desk,'Ethics review':ethics,'Debate & reflection':debate,'Report':report};
+function render(focusTarget) {
+ $('nav').innerHTML=views.map(([name,icon])=>'<button data-action="go:'+esc(name)+'"'+(page===name?' aria-current="page"':'')+'><span class="nav-icon" aria-hidden="true">'+icon+'</span>'+esc(name)+'</button>').join('');
+ $('main').innerHTML=screens[page]()+'<div class="notice no-print" id="save-status" role="status">'+(storageError?'Browser storage unavailable. Print your report before closing this page.':'')+'</div>';
+ refreshDirectory();
+ if(focusTarget) $('main').querySelector(focusTarget)?.focus();
+}
+function warn(message,button) {
+ let warnBox=button.parentElement.querySelector('[data-warning]');
+ if(!warnBox){warnBox=document.createElement('p');warnBox.className='error';warnBox.dataset.warning='';warnBox.setAttribute('role','alert');button.after(warnBox);}
+ warnBox.textContent=message;
+}
+document.addEventListener('input',event=>{
+ const input=event.target;
+ if(input.id==='search'){query=input.value;resultList();return;}
+ const id=input.dataset.field;
+ if(!id)return;
+ const [kind,index,fieldName]=id.split(':');
+ if(kind==='c'){
+  state.cases[index][fieldName]=input.value;
+  const draft=$('preview-'+index);
+  if(draft)draft.textContent=letter(state.cases[index]);
+ } else if(kind==='n'){
+  (state.notes[index] ||= {})[fieldName]=input.value;
+  $('decision-count').textContent=completed()+' of 5 decisions complete';
+ }
+ else state[id]=input.value;
+ save();
+});
+document.addEventListener('click',event=>{
+ const target=event.target.closest('button[data-action]');
+ if(!target)return;
+ const [action,...parts]=target.dataset.action.split(':');
+ const value=parts.join(':');
+ if(action==='go'){go(value);return;}
+ if(action==='print'){window.print();return;}
+ let i=Number(value);
+ if(action==='add'){
+  const org=directory.find(row=>row.name.toLowerCase()===value.toLowerCase());
+  i=state.cases.findIndex(c=>c.name===value);
+  if(i<0){
+   const c={name:value,website:org?.website||approvedSites[approved.indexOf(value)],rights_url:org?.rights_url,evidence:'Unknown',stage:'Draft',history:[]};
+   addHistory(c,'Case opened','Client operations');
+   i=state.cases.push(c)-1;
+   save();
+  }
+ }
+ if(action==='case'||action==='add'){
+  go('Cases');
+  const panel=$('case-'+i);
+  panel?.querySelector('summary')?.focus();
+  return;
+ }
+ const c=state.cases[i];
+ if(!c)return;
+ if(action==='send'&&c.stage==='Draft'){
+  if(!['evidence','scope','identifiers','basis','justification'].every(k=>c[k]?.trim())){warn('Complete the evidence, scope, identifiers, applicability and justification fields.',target);return;}
+  c.sent=letter(c);c.stage='Submitted';addHistory(c,'Request submitted in simulation',c.scope);
+ } else if(action==='respond'&&c.stage==='Submitted'){
+  if(!Object.hasOwn(responses,c.draftResponse)||!c.brokerReason?.trim()){warn('Choose a decision and explain the broker’s reasoning.',target);return;}
+  c.response=c.draftResponse;c.stage='Response received';addHistory(c,'Broker response issued',c.response);
+ } else if(action==='follow'&&c.stage==='Response received'){
+  if(!followups.includes(c.followup)||!c.clientReason?.trim()){warn('Choose a follow-up and record the client’s reasoning.',target);return;}
+  c.stage='Follow-up recorded';addHistory(c,'Client disposition recorded',c.followup);
+ } else return;
+ save();render();$('main').focus();
+});
+render();
+fetch('directory.json').then(response=>{
+ if(!response.ok)throw Error('Directory unavailable');
+ return response.json();
+}).then(data=>{
+ if(!Array.isArray(data))throw Error('Invalid directory');
+ directory=data.filter(org=>typeof org?.name==='string');directoryStatus='ready';
+ refreshDirectory();
+}).catch(()=>{
+ directoryStatus='error';
+ refreshDirectory();
+});
+</script>
+</body>
+</html>
